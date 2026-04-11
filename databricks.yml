@@ -1,0 +1,45 @@
+# This is a Databricks asset bundle definition for Databricks-Lakeflow-Declarative-Pipeline-sql.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: Databricks-Lakeflow-Declarative-Pipeline-sql
+  uuid: ea1eac66-1965-4589-9fce-5877cd51b135
+
+include:
+  - resources/**/*.yml
+
+
+# Variable declarations. Values are supplied per-target below or via
+# BUNDLE_VAR_<NAME> environment variables (set in .databricks/.databricks.env
+# for local dev, or in CI/CD secrets for prod).
+variables:
+  warehouse_id:
+    description: The warehouse to use
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+  landing_path:
+    description: Base Volumes path for landing zone CSVs (e.g. /Volumes/catalog/schema/landing/)
+  prod_user:
+    description: Databricks user email for prod deployment root path and permissions
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    # workspace.host is read from DATABRICKS_HOST in .databricks/.databricks.env
+
+    workspace:
+      profile: DEV
+
+    variables:
+      catalog: retail_data_lakehouse
+      schema: bronze
+      landing_path: /Volumes/retail_data_lakehouse/bronze/landing/
+      warehouse_id: 4c5f0e69d8a2e43e
+      prod_user: codebysk07@gmail.com
+      # warehouse_id and landing_path supplied via BUNDLE_VAR_* in .databricks/.databricks.env

@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    lakehouse_pipeline:
+      name: lakehouse_pipeline
+      catalog: ${var.catalog}
+      target: ${var.schema}
+
+      configuration:
+        landing_path: ${var.landing_path}
+
+      serverless: true   
+
+      libraries:
+        - file:
+            path: ../src/pipelines/bronze/bronze_ingestion.sql
+        - file:
+            path: ../src/pipelines/silver/silver_ingestion.sql
+        - file:
+            path: ../src/pipelines/gold/aggregate.sql
